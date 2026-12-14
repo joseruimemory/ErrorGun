@@ -1,0 +1,34 @@
+{
+  "fill" : {
+    "automatic-gradient" : "srgb:0.922,0.916,0.900,1.000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "ErrorGun_Light.png",
+          "image-name-specializations" : [
+            {
+              "value" : "ErrorGun_Light.png"
+            },
+            {
+              "appearance" : "dark",
+              "value" : "ErrorGun_Dark.png"
+            }
+          ],
+          "name" : "ErrorGun"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.0
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
