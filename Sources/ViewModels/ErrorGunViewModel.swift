@@ -53,6 +53,7 @@ final class ErrorGunViewModel {
     var secondOriginalPreview: NSImage?
 
     var currentOutputURL: URL?
+    var savedURL: URL?
     var currentMutatedPreview: NSImage?
     var currentSeedHex: String?
     var history: [ErrorShotHistoryItem] = []
@@ -144,6 +145,7 @@ final class ErrorGunViewModel {
         guard isImageFile(url) else { return }
         setSlotA(url)
         currentOutputURL = nil
+        savedURL = nil
         currentMutatedPreview = nil
         currentSeedHex = nil
         statusBanner = nil
@@ -298,6 +300,7 @@ final class ErrorGunViewModel {
                 let preview = NSImage(contentsOf: res.outputURL)
                 withAnimation(.spring(response: 0.30, dampingFraction: 0.72)) {
                     currentOutputURL = res.outputURL
+                    savedURL = nil
                     currentMutatedPreview = preview
                     currentSeedHex = res.seedHex
                 }
@@ -322,6 +325,7 @@ final class ErrorGunViewModel {
 
     func selectHistoryItem(_ item: ErrorShotHistoryItem) {
         currentOutputURL = item.outputURL
+        savedURL = item.outputURL.path.hasPrefix(sessionFolder.path) ? nil : item.outputURL
         currentMutatedPreview = item.preview
         currentSeedHex = item.seedHex
         statusBanner = "\(item.kind.title) \(item.seedHex) · selecionada"
@@ -335,6 +339,7 @@ final class ErrorGunViewModel {
         secondSourceName = ""
         secondOriginalPreview = nil
         currentOutputURL = nil
+        savedURL = nil
         currentMutatedPreview = nil
         currentSeedHex = nil
         history.removeAll()
@@ -374,6 +379,7 @@ final class ErrorGunViewModel {
             setSlotA(url)
             let preview = NSImage(contentsOf: res.outputURL)
             currentOutputURL = res.outputURL
+            savedURL = res.outputURL
             currentMutatedPreview = preview
             currentSeedHex = res.seedHex
 
@@ -431,6 +437,7 @@ final class ErrorGunViewModel {
             setSlotB(secondURL)
             let preview = NSImage(contentsOf: res.outputURL)
             currentOutputURL = res.outputURL
+            savedURL = res.outputURL
             currentMutatedPreview = preview
             currentSeedHex = res.seedHex
 
@@ -467,6 +474,38 @@ final class ErrorGunViewModel {
         statusBanner = "Erro copiado — cola onde quiseres (⌘V)"
     }
 
+    func saveCurrent() {
+        if let savedURL {
+            NSWorkspace.shared.activateFileViewerSelecting([savedURL])
+            return
+        }
+        guard let src = currentOutputURL else { return }
+        if NSEvent.modifierFlags.contains(.option) {
+            saveCurrentToFolder()
+            return
+        }
+        let tmpPath = FileManager.default.temporaryDirectory.standardizedFileURL.path
+        let anchor = (selectedKind == .dualMerge ? (secondSourceURL ?? sourceURL) : sourceURL)
+        guard let anchor, !anchor.standardizedFileURL.path.hasPrefix(tmpPath) else {
+            saveCurrentToFolder()
+            return
+        }
+        let folder = anchor.deletingLastPathComponent()
+        let base = src.deletingPathExtension().lastPathComponent
+        let ext = src.pathExtension
+        var dest = folder.appendingPathComponent("\(base).\(ext)")
+        var n = 2
+        while FileManager.default.fileExists(atPath: dest.path) {
+            dest = folder.appendingPathComponent("\(base)-\(n).\(ext)")
+            n += 1
+        }
+        if (try? FileManager.default.copyItem(at: src, to: dest)) != nil {
+            savedURL = dest
+            ErrorSoundEngine.shared.playPowerClick(intensity: .fault)
+            statusBanner = "Guardado: \(dest.lastPathComponent)"
+        }
+    }
+
     func saveCurrentToFolder() {
         guard let src = currentOutputURL else { return }
         let panel = NSSavePanel()
@@ -476,6 +515,8 @@ final class ErrorGunViewModel {
         guard panel.runModal() == .OK, let dest = panel.url else { return }
         try? FileManager.default.removeItem(at: dest)
         if (try? FileManager.default.copyItem(at: src, to: dest)) != nil {
+            savedURL = dest
+            ErrorSoundEngine.shared.playPowerClick(intensity: .fault)
             statusBanner = "Guardado em \(dest.lastPathComponent)"
         }
     }

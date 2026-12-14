@@ -95,10 +95,16 @@ struct ErrorGunApp: App {
 
                 Divider()
 
+                Button(vm.savedURL != nil ? "Mostrar no Finder" : "Guardar ao Lado da Original") {
+                    vm.saveCurrent()
+                }
+                .keyboardShortcut("s", modifiers: .command)
+                .disabled(vm.currentOutputURL == nil)
+
                 Button("Guardar Como…") {
                     vm.saveCurrentToFolder()
                 }
-                .keyboardShortcut("s", modifiers: .command)
+                .keyboardShortcut("s", modifiers: [.command, .shift])
                 .disabled(vm.currentOutputURL == nil)
 
                 Button("Som Personalizado de Disparo…") {

@@ -324,13 +324,14 @@ struct ErrorGunView: View {
                 .help("Copiar imagem (⌘C)")
 
                 Button {
-                    vm.saveCurrentToFolder()
+                    vm.saveCurrent()
                 } label: {
-                    Image(systemName: "square.and.arrow.down")
+                    Image(systemName: vm.savedURL != nil ? "checkmark.circle.fill" : "square.and.arrow.down")
+                        .foregroundColor(vm.savedURL != nil ? EGTheme.plasmaMint : nil)
                 }
                 .buttonStyle(EGKeycapButtonStyle(isCompact: true))
                 .disabled(vm.currentOutputURL == nil)
-                .help("Guardar como…")
+                .help(vm.savedURL != nil ? "Guardado · clica para mostrar no Finder" : "Guardar ao lado da original (⌘S) · ⌥-clique Guardar como…")
 
                 Button {
                     vm.clearChamber()
