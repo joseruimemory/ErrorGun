@@ -53,7 +53,7 @@ struct ErrorGunView: View {
                     .frame(width: 5.5, height: 5.5)
             }
 
-            Text("ERROR GUN")
+            Text("ERROR RAY")
                 .font(.system(size: 10.5, weight: .bold, design: .monospaced))
                 .tracking(1.0)
                 .foregroundColor(EGTheme.ink)

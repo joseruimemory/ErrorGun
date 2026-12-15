@@ -68,7 +68,7 @@ struct ErrorGunApp: App {
     @State private var vm = ErrorGunViewModel()
 
     var body: some Scene {
-        Window("Error Gun", id: "main") {
+        Window("Error Ray", id: "main") {
             ErrorGunView(vm: vm)
                 .onAppear { appDelegate.attach(vm) }
                 .onOpenURL { url in vm.loadSourceURLs([url], autoFire: true) }

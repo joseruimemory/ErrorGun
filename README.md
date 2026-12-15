@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Error Gun icon"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Error Ray icon"></p>
 
-# Error Gun
+# Error Ray
 
 An artistic, extensible native macOS ray gun that injects realistic camera-pipeline and buffer-collision faults into photographs — inspired by genuine iPhone ISP/sensor glitches rather than synthetic RGB-neon filters.
 
@@ -8,7 +8,7 @@ Shoot one or two images directly on the Desktop or in any Finder view (`⌥⌘E`
 
 Built with pure Apple frameworks (SwiftUI, AppKit, Core Image, Core Graphics, Core Animation, AVAudioEngine). Zero external dependencies, zero network access, zero telemetry.
 
-> **Status:** `v0.3.1` (active development). Part of the **Arsenal Ray Guns** family of native macOS micro-apps alongside [AutoMatte](https://github.com/joseruimemory/AutoMatte) and [ShrinkRay](https://github.com/joseruimemory/ShrinkRay).
+> **Status:** `v0.3.2` (active development). Part of the **Arsenal Ray Guns** family of native macOS micro-apps alongside [AutoMatte](https://github.com/joseruimemory/AutoMatte) and [ShrinkRay](https://github.com/joseruimemory/ShrinkRay).
 
 ## Error Modes
 
@@ -28,7 +28,7 @@ Requires macOS 14 or later, Xcode 16+, and [XcodeGen](https://github.com/yonasko
 ```sh
 swift Scripts/make-icon.swift   # optional: regenerates the public fallback icon
 xcodegen generate               # generates ErrorGun.xcodeproj
-./Scripts/build-app.sh          # builds build/ErrorGun.app
+./Scripts/build-app.sh          # builds "build/Error Ray.app"
 ```
 
 To run the unit tests:

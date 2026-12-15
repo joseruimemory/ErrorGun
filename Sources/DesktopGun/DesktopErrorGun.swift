@@ -104,8 +104,8 @@ final class DesktopErrorGun {
             defer { alertOpen = false }
             NSApp.activate(ignoringOtherApps: true)
             let alert = NSAlert()
-            alert.messageText = "O Error Gun precisa de Acessibilidade"
-            alert.informativeText = "Para detetar a fotografia por baixo da mira no Desktop e nos 4 modos do Finder, ativa o Error Gun em Definições do Sistema › Privacidade e Segurança › Acessibilidade e prime ⌥⌘E novamente."
+            alert.messageText = "O Error Ray precisa de Acessibilidade"
+            alert.informativeText = "Para detetar a fotografia por baixo da mira no Desktop e nos 4 modos do Finder, ativa o Error Ray em Definições do Sistema › Privacidade e Segurança › Acessibilidade e prime ⌥⌘E novamente."
             alert.addButton(withTitle: "Abrir Definições do Sistema")
             alert.addButton(withTitle: "Cancelar")
             if alert.runModal() == .alertFirstButtonReturn,

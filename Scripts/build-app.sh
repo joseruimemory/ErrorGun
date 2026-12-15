@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds ErrorGun.app into build/ErrorGun.app.
+# Builds Error Ray.app into build/Error Ray.app.
 # Uses Resources/PrivateIcons/ locally when present (kept outside git); otherwise compiles the public fallback icon.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,10 +13,11 @@ xcodebuild -project ErrorGun.xcodeproj -scheme ErrorGun -configuration Release \
   -derivedDataPath "$DD" build >/dev/null
 
 mkdir -p build
-rsync -a --delete "$DD/Build/Products/Release/ErrorGun.app/" "build/ErrorGun.app/"
+rm -rf "build/ErrorGun.app"
+rsync -a --delete "$DD/Build/Products/Release/ErrorGun.app/" "build/Error Ray.app/"
 rm -rf "$DD"
 
-APP="build/ErrorGun.app"
+APP="build/Error Ray.app"
 if [ -d Resources/PrivateIcons/AppIcon.icon ]; then
   xcrun actool Resources/PrivateIcons/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \
     --minimum-deployment-target 14.0 --app-icon AppIcon \
